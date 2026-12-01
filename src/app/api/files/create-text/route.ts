@@ -20,6 +20,19 @@ const pasteSchema = z.object({
   tags: z.string().trim().optional(),
 });
 
+const LANG_TO_EXT: Record<string, string> = {
+  Python: "py",
+  C: "c",
+  "C++": "cpp",
+  Java: "java",
+  JavaScript: "js",
+  HTML: "html",
+  CSS: "css",
+  SQL: "sql",
+  Assembly: "asm",
+  "Jupyter Notebook": "ipynb",
+};
+
 export async function POST(request: Request) {
   try {
     const user = await getSessionUser();
@@ -37,8 +50,16 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data;
+    let resolvedFileName = data.fileName.trim();
+    if (!resolvedFileName.includes(".")) {
+      const fallbackExt =
+        (data.programmingLanguage && LANG_TO_EXT[data.programmingLanguage]) ||
+        "txt";
+      resolvedFileName = `${resolvedFileName}.${fallbackExt}`;
+    }
+
     const buffer = Buffer.from(data.content, "utf8");
-    const validation = validateUploadedBuffer(data.fileName, buffer);
+    const validation = validateUploadedBuffer(resolvedFileName, buffer);
     if (!validation.valid) {
       return NextResponse.json({ error: validation.error }, { status: 400 });
     }
@@ -102,8 +123,8 @@ export async function POST(request: Request) {
           userId: user.id,
           folderId,
           subjectId,
-          name: data.fileName,
-          originalName: data.fileName,
+          name: resolvedFileName,
+          originalName: resolvedFileName,
           extension: validation.extension,
           mimeType: validation.mimeType,
           sizeBytes: BigInt(buffer.length),

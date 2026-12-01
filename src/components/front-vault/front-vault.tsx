@@ -80,6 +80,7 @@ export function FrontVault() {
   const [allFolders, setAllFolders] = useState<FolderItem[]>([]);
   const [folderCategoryFilter, setFolderCategoryFilter] = useState("ALL");
 
+  const [activeFolderId, setActiveFolderId] = useState<string | null>(null);
   const [selectedFolder, setSelectedFolder] = useState<FolderItem | null>(null);
   const [breadcrumbs, setBreadcrumbs] = useState<Array<{ id: string; name: string }>>([]);
   const [subfolders, setSubfolders] = useState<FolderItem[]>([]);
@@ -171,14 +172,14 @@ export function FrontVault() {
   useEffect(() => {
     const t = setTimeout(() => {
       void loadRootFolders();
-      void loadFolderContents(selectedFolder?.id ?? null);
+      void loadFolderContents(activeFolderId);
     }, 0);
     return () => clearTimeout(t);
-  }, [loadRootFolders, loadFolderContents, selectedFolder?.id, refreshTick]);
+  }, [loadRootFolders, loadFolderContents, activeFolderId, refreshTick]);
 
   function openFolder(folderId: string | null, shouldScroll = true) {
     setLoadingFiles(true);
-    void loadFolderContents(folderId);
+    setActiveFolderId(folderId);
     if (shouldScroll && folderContentsRef.current) {
       folderContentsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -216,7 +217,7 @@ export function FrontVault() {
       body: JSON.stringify({ fileId: file.id }),
     });
     if (res.ok) {
-      void loadFolderContents(selectedFolder?.id ?? null);
+      void loadFolderContents(activeFolderId);
     }
   }
 
@@ -256,7 +257,8 @@ export function FrontVault() {
     const res = await fetch(endpoint, { method: "DELETE" });
     if (res.ok) {
       toast({ title: `Moved "${deleteTarget.name}" to Trash`, type: "info" });
-      if (deleteTarget.type === "folder" && selectedFolder?.id === deleteTarget.id) {
+      if (deleteTarget.type === "folder" && activeFolderId === deleteTarget.id) {
+        setActiveFolderId(null);
         setSelectedFolder(null);
       }
       triggerRefresh();
@@ -1175,11 +1177,16 @@ export function FrontVault() {
         <BottomUploadSection
           activeTab={uploadTab}
           onTabChange={setUploadTab}
-          defaultFolderId={selectedFolder?.id ?? null}
+          defaultFolderId={activeFolderId}
           folders={allFolders}
           onUploadComplete={(targetFolderId) => {
-            void loadRootFolders();
-            void loadFolderContents(targetFolderId);
+            setActiveFolderId(targetFolderId);
+            if (folderContentsRef.current) {
+              folderContentsRef.current.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
           }}
         />
       </main>
