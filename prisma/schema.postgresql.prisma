@@ -1,0 +1,239 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id                String   @id @default(cuid())
+  email             String   @unique
+  username          String   @unique
+  fullName          String?
+  passwordHash      String
+  avatarStorageKey  String?
+  college           String?
+  department        String?
+  academicYear      String?
+  semester          String?
+  theme             String   @default("dark")
+  defaultView       String   @default("grid")
+  storageQuotaBytes BigInt   @default(536870912)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  folders             Folder[]
+  files               FileRecord[]
+  subjects            Subject[]
+  favorites           Favorite[]
+  recentActivities    RecentActivity[]
+  tags                Tag[]
+  fileVersions        FileVersion[]
+  searchHistory       SearchHistory[]
+  passwordResetTokens PasswordResetToken[]
+
+  @@map("profiles")
+}
+
+model Subject {
+  id           String   @id @default(cuid())
+  userId       String
+  name         String
+  code         String?
+  semester     String?
+  academicYear String?
+  department   String?
+  color        String   @default("#A78BFA")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user  Profile      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  files FileRecord[]
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@map("subjects")
+}
+
+model Folder {
+  id               String    @id @default(cuid())
+  userId           String
+  parentId         String?
+  name             String
+  category         String    @default("OTHER_RESOURCES")
+  college          String?
+  department       String?
+  academicYear     String?
+  semester         String?
+  subject          String?
+  practicalNumber  String?
+  assignmentNumber String?
+  color            String    @default("#A78BFA")
+  isDeleted        Boolean   @default(false)
+  deletedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  user      Profile      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent    Folder?      @relation("FolderHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Folder[]     @relation("FolderHierarchy")
+  files     FileRecord[]
+  favorites Favorite[]
+
+  @@index([userId, parentId, isDeleted])
+  @@index([userId, isDeleted])
+  @@map("folders")
+}
+
+model FileRecord {
+  id                  String    @id @default(cuid())
+  userId              String
+  folderId            String?
+  subjectId           String?
+  name                String
+  originalName        String
+  extension           String
+  mimeType            String
+  sizeBytes           BigInt
+  checksumSha256      String
+  storageKey          String
+  category            String    @default("OTHER_RESOURCES")
+  college             String?
+  department          String?
+  academicYear        String?
+  semester            String?
+  subject             String?
+  labSubject          String?
+  practicalNumber     String?
+  assignmentNumber    String?
+  experimentTitle     String?
+  programmingLanguage String?
+  description         String?
+  version             Int       @default(1)
+  isDeleted           Boolean   @default(false)
+  deletedAt           DateTime?
+  lastOpenedAt        DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  user       Profile       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folder     Folder?       @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  subjectRef Subject?      @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  fileTags   FileTag[]
+  favorites  Favorite[]
+  versions   FileVersion[]
+
+  @@index([userId, isDeleted, category])
+  @@index([userId, folderId, isDeleted])
+  @@index([userId, checksumSha256, isDeleted])
+  @@index([userId, lastOpenedAt])
+  @@index([userId, createdAt])
+  @@map("files")
+}
+
+model FileVersion {
+  id             String   @id @default(cuid())
+  fileId         String
+  userId         String
+  version        Int
+  sizeBytes      BigInt
+  checksumSha256 String
+  storageKey     String
+  note           String?
+  createdAt      DateTime @default(now())
+
+  file FileRecord @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  user Profile    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([fileId, version])
+  @@index([userId])
+  @@map("file_versions")
+}
+
+model Tag {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  color     String   @default("#A78BFA")
+  createdAt DateTime @default(now())
+
+  user     Profile   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fileTags FileTag[]
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@map("tags")
+}
+
+model FileTag {
+  fileId String
+  tagId  String
+
+  file FileRecord @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  tag  Tag        @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([fileId, tagId])
+  @@index([tagId])
+  @@map("file_tags")
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  fileId    String?
+  folderId  String?
+  createdAt DateTime @default(now())
+
+  user   Profile     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  file   FileRecord? @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  folder Folder?     @relation(fields: [folderId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, fileId])
+  @@unique([userId, folderId])
+  @@index([userId, createdAt])
+  @@map("favorites")
+}
+
+model RecentActivity {
+  id         String   @id @default(cuid())
+  userId     String
+  action     String
+  entityType String
+  entityId   String
+  entityName String
+  details    String?
+  createdAt  DateTime @default(now())
+
+  user Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("recent_activity")
+}
+
+model SearchHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  query     String
+  createdAt DateTime @default(now())
+
+  user Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("search_history")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
