@@ -37,16 +37,16 @@ export default async function DashboardLayout({
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#080D0A] text-[#F5F5F0] winter-forest-bg flex flex-col items-center justify-center p-6">
-        <div className="max-w-lg w-full rounded-3xl bg-[#111E16] border border-[#E8BD55]/35 p-7 shadow-2xl space-y-4">
+      <div className="min-h-screen bg-[#0B0F17] text-[#F8FAFC] flex flex-col items-center justify-center p-6">
+        <div className="max-w-lg w-full rounded-2xl bg-[#111622] border border-[#263042] p-7 shadow-2xl space-y-4">
           <BrandLogo size="lg" />
-          <h1 className="text-xl font-semibold text-[#F5F5F0]">
+          <h1 className="text-xl font-semibold text-[#F8FAFC]">
             Database Setup Required on Vercel
           </h1>
-          <div className="rounded-xl bg-[#080D0A] border border-[#E8BD55]/20 p-3.5 text-xs font-mono text-[#F5D98B] break-words">
+          <div className="rounded-xl bg-[#0D1117] border border-[#263042] p-3.5 text-xs font-mono text-[#93C5FD] break-words">
             {error}
           </div>
-          <p className="text-xs text-[#A4B0A6]">
+          <p className="text-xs text-[#94A3B8]">
             Connect a PostgreSQL database and Blob store in Vercel →{" "}
             <strong>Storage</strong>, then click <strong>Redeploy</strong>.
           </p>

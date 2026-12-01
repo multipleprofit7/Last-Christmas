@@ -264,7 +264,7 @@ export function CreateFolderModal() {
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-[#E8BD55] to-[#F5D98B] hover:opacity-95 text-[#080D0A] disabled:opacity-50"
+              className="px-4 py-2 rounded-lg text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-50"
             >
               {loading ? "Creating..." : "Create Folder"}
             </button>

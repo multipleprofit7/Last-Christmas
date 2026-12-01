@@ -152,7 +152,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             </div>
             <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#16A34A] to-[#E5C158] transition-all"
+                className="h-full rounded-full bg-[#3B82F6] transition-all"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -278,7 +278,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => openUpload()}
               title="Upload files (Ctrl+U)"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#E5C158] to-[#d4af37] hover:opacity-95 text-[#060A09] text-xs font-semibold transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium transition-colors shadow-sm"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>Upload</span>

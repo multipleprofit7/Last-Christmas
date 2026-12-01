@@ -705,7 +705,7 @@ export function UploadModal() {
               type="button"
               disabled={pendingCount === 0 || uploadingCount > 0}
               onClick={handleUploadAll}
-              className="px-4 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-[#E5C158] to-[#d4af37] hover:opacity-95 text-[#060A09] disabled:opacity-50 transition-all"
+              className="px-4 py-2 rounded-lg text-xs font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-50 transition-colors"
             >
               {uploadingCount > 0
                 ? "Uploading..."

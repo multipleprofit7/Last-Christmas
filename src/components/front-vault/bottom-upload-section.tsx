@@ -12,12 +12,10 @@ import {
   Ban,
   CopyCheck,
   Save,
-  Sparkles,
   FileCode2,
 } from "lucide-react";
 import { useWorkspace } from "@/components/providers/workspace-context";
 import { useToast } from "@/components/providers/toast-provider";
-import { PineCornerDecoration } from "@/components/front-vault/christmas-decor";
 import {
   ACADEMIC_CATEGORIES,
   ALL_ALLOWED_EXTENSIONS,
@@ -98,14 +96,12 @@ export function BottomUploadSection({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const xhrMapRef = useRef<Map<string, XMLHttpRequest>>(new Map());
 
-  // Upload tab state
   const [queue, setQueue] = useState<QueuedFile[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
-  // Paste Code tab state
-  const [codeTitle, setCodeTitle] = useState("solution.py");
-  const [codeLanguage, setCodeLanguage] = useState("Python");
+  const [codeTitle, setCodeTitle] = useState("main.cpp");
+  const [codeLanguage, setCodeLanguage] = useState("C++");
   const [codeFolderOverride, setCodeFolderOverride] = useState<string | null>(null);
   const [codeSubject, setCodeSubject] = useState("");
   const [codeDescription, setCodeDescription] = useState("");
@@ -294,8 +290,7 @@ export function BottomUploadSection({
     const successes = results.filter((r) => r.ok);
     if (successes.length > 0) {
       toast({
-        title: `Added ${successes.length} file${successes.length > 1 ? "s" : ""} to Winter Vault`,
-        description: "Metadata and private storage saved.",
+        title: `Uploaded ${successes.length} file${successes.length > 1 ? "s" : ""}`,
         type: "success",
       });
       const last = successes[successes.length - 1];
@@ -307,7 +302,7 @@ export function BottomUploadSection({
   async function handleSavePastedCode(e: React.FormEvent) {
     e.preventDefault();
     if (!codeContent.trim()) {
-      toast({ title: "Please paste or write some code first", type: "error" });
+      toast({ title: "Please paste or write code first", type: "error" });
       return;
     }
 
@@ -339,8 +334,8 @@ export function BottomUploadSection({
       }
 
       toast({
-        title: "Code saved to Winter Vault",
-        description: `"${data.file?.name}" added to your folder.`,
+        title: "Code saved",
+        description: `"${data.file?.name}" added to folder.`,
         type: "success",
       });
       setCodeContent("");
@@ -360,36 +355,27 @@ export function BottomUploadSection({
   return (
     <section
       id="upload-vault"
-      className="relative rounded-3xl bg-gradient-to-b from-[#0D1711] to-[#111E16] border border-[#E8BD55]/25 p-6 sm:p-8 shadow-2xl overflow-hidden"
+      className="rounded-2xl bg-[#111622] border border-[#263042] p-5 sm:p-7 space-y-5"
     >
-      <PineCornerDecoration position="top-left" />
-      <PineCornerDecoration position="top-right" />
-
-      {/* Section Header */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-widest text-[#E8BD55]">
-            <Sparkles className="w-3.5 h-3.5" />
-            Holiday Resource Intake
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F5F0] mt-1">
-            Add to Your Winter Vault
+          <h2 className="text-lg sm:text-xl font-semibold text-[#F8FAFC]">
+            Add Files or Code
           </h2>
-          <p className="text-sm text-[#A4B0A6] mt-1">
-            Upload your practicals, assignments, source codes, documents, and
-            academic resources.
+          <p className="text-xs sm:text-sm text-[#94A3B8] mt-0.5">
+            Upload practicals, assignments, documents, or paste source code into
+            any folder.
           </p>
         </div>
 
-        {/* Two Clean Tabs: Upload Files | Paste Code */}
-        <div className="inline-flex rounded-xl bg-[#080D0A] border border-[#E8BD55]/25 p-1 shrink-0">
+        <div className="inline-flex rounded-xl bg-[#0B0F17] border border-[#263042] p-1 shrink-0">
           <button
             type="button"
             onClick={() => onTabChange("upload")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               activeTab === "upload"
-                ? "bg-gradient-to-r from-[#E8BD55] to-[#F5D98B] text-[#080D0A] shadow"
-                : "text-[#A4B0A6] hover:text-[#F5F5F0]"
+                ? "bg-[#2563EB] text-white"
+                : "text-[#94A3B8] hover:text-[#F8FAFC]"
             }`}
           >
             <UploadCloud className="w-3.5 h-3.5" />
@@ -398,10 +384,10 @@ export function BottomUploadSection({
           <button
             type="button"
             onClick={() => onTabChange("paste")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               activeTab === "paste"
-                ? "bg-gradient-to-r from-[#E8BD55] to-[#F5D98B] text-[#080D0A] shadow"
-                : "text-[#A4B0A6] hover:text-[#F5F5F0]"
+                ? "bg-[#2563EB] text-white"
+                : "text-[#94A3B8] hover:text-[#F8FAFC]"
             }`}
           >
             <Code2 className="w-3.5 h-3.5" />
@@ -410,10 +396,8 @@ export function BottomUploadSection({
         </div>
       </div>
 
-      {/* TAB 1: UPLOAD FILES */}
       {activeTab === "upload" ? (
-        <div className="relative z-10 space-y-5">
-          {/* Drag & Drop Surface */}
+        <div className="space-y-4">
           <div
             onDragOver={(e) => {
               e.preventDefault();
@@ -426,22 +410,20 @@ export function BottomUploadSection({
               if (e.dataTransfer.files?.length) addFiles(e.dataTransfer.files);
             }}
             onClick={() => fileInputRef.current?.click()}
-            className={`cursor-pointer rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-all ${
+            className={`cursor-pointer rounded-xl border-2 border-dashed px-6 py-9 text-center transition-colors ${
               isDragging
-                ? "border-[#F5D98B] bg-[#17452D]/40 scale-[1.005]"
-                : "border-[#E8BD55]/45 hover:border-[#F5D98B] bg-[#080D0A]/55"
+                ? "border-[#3B82F6] bg-[#1E293B]/60"
+                : "border-[#334155] hover:border-[#3B82F6]/60 bg-[#0B0F17]/60"
             }`}
           >
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#17452D] to-[#111E16] border border-[#E8BD55]/40 flex items-center justify-center mx-auto mb-3.5 shadow-lg">
-              <UploadCloud className="w-8 h-8 text-[#E8BD55]" />
-            </div>
-            <p className="text-base font-medium text-[#F5F5F0]">
-              Drag &amp; drop academic files here, or click to browse
+            <UploadCloud className="w-9 h-9 text-[#3B82F6] mx-auto mb-2.5" />
+            <p className="text-sm font-medium text-[#F8FAFC]">
+              Drag &amp; drop files here, or click to browse
             </p>
-            <p className="text-xs text-[#A4B0A6] mt-1.5 max-w-2xl mx-auto leading-relaxed">
-              Supported: .c, .cpp, .py, .java, .js, .html, .css, .sql, .asm,
-              .ipynb, .pdf, .doc, .docx, .ppt, .pptx, .txt, .png, .jpg, .jpeg,
-              .zip, .rar (up to {formatBytes(maxBytes)} each)
+            <p className="text-xs text-[#94A3B8] mt-1">
+              .c, .cpp, .py, .java, .js, .html, .css, .sql, .asm, .ipynb, .pdf,
+              .doc/x, .ppt/x, .txt, .png, .jpg, .zip, .rar (max{" "}
+              {formatBytes(maxBytes)})
             </p>
             <input
               ref={fileInputRef}
@@ -455,70 +437,64 @@ export function BottomUploadSection({
             />
           </div>
 
-          {/* Queue + Metadata Form */}
           {queue.length > 0 && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 rounded-2xl bg-[#080D0A]/70 border border-[#E8BD55]/20 p-5">
-              {/* Queue List */}
-              <div className="lg:col-span-5 space-y-2.5">
-                <div className="flex items-center justify-between text-xs text-[#A4B0A6]">
-                  <span className="font-medium uppercase tracking-wider">
-                    Queued Files ({queue.length})
-                  </span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 rounded-xl bg-[#0B0F17] border border-[#263042] p-4">
+              <div className="lg:col-span-5 space-y-2">
+                <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+                  <span>Queued ({queue.length})</span>
                   <button
                     type="button"
                     onClick={() => {
                       setQueue([]);
                       setSelectedId(null);
                     }}
-                    className="hover:text-[#F5F5F0]"
+                    className="hover:text-[#F8FAFC]"
                   >
-                    Clear list
+                    Clear
                   </button>
                 </div>
 
-                <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                <div className="space-y-2 max-h-72 overflow-y-auto">
                   {queue.map((item) => (
                     <div
                       key={item.localId}
                       onClick={() => setSelectedId(item.localId)}
-                      className={`cursor-pointer rounded-xl border p-3 transition-colors ${
+                      className={`cursor-pointer rounded-lg border p-2.5 ${
                         activeItem?.localId === item.localId
-                          ? "border-[#E8BD55]/60 bg-[#17251C]"
-                          : "border-[#E8BD55]/15 bg-[#111E16] hover:bg-[#17251C]/60"
+                          ? "border-[#3B82F6] bg-[#131A26]"
+                          : "border-[#263042] bg-[#111622]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <FileCode2 className="w-4 h-4 text-[#E8BD55] shrink-0" />
+                        <div className="flex items-center gap-2 min-w-0">
+                          <FileCode2 className="w-4 h-4 text-[#3B82F6] shrink-0" />
                           <div className="min-w-0">
-                            <p className="text-xs font-medium text-[#F5F5F0] truncate">
+                            <p className="text-xs font-medium text-[#F8FAFC] truncate">
                               {item.name}
                             </p>
-                            <p className="text-[11px] text-[#A4B0A6]">
-                              {formatBytes(item.size)} · .{item.extension || "?"}
+                            <p className="text-[11px] text-[#94A3B8]">
+                              {formatBytes(item.size)}
                             </p>
                           </div>
                         </div>
-
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        <div className="flex items-center gap-1 shrink-0">
                           {item.status === "uploading" && (
                             <>
-                              <Loader2 className="w-3.5 h-3.5 text-[#E8BD55] animate-spin" />
+                              <Loader2 className="w-3.5 h-3.5 text-[#3B82F6] animate-spin" />
                               <button
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   cancelUpload(item.localId);
                                 }}
-                                title="Cancel upload"
-                                className="p-1 text-[#A4B0A6] hover:text-[#EF4444]"
+                                className="p-1 text-[#94A3B8] hover:text-[#EF4444]"
                               >
                                 <Ban className="w-3.5 h-3.5" />
                               </button>
                             </>
                           )}
                           {item.status === "success" && (
-                            <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
+                            <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
                           )}
                           {(item.status === "error" ||
                             item.status === "duplicate") && (
@@ -531,23 +507,21 @@ export function BottomUploadSection({
                                 e.stopPropagation();
                                 removeItem(item.localId);
                               }}
-                              className="p-1 text-[#A4B0A6] hover:text-[#F5F5F0]"
+                              className="p-1 text-[#94A3B8] hover:text-[#F8FAFC]"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
                           )}
                         </div>
                       </div>
-
                       {item.status === "uploading" && (
-                        <div className="mt-2 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                        <div className="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-[#16A34A] to-[#E8BD55] transition-all"
+                            className="h-full bg-[#3B82F6]"
                             style={{ width: `${item.progress}%` }}
                           />
                         </div>
                       )}
-
                       {item.error && (
                         <div className="mt-1.5 text-[11px] text-[#EF4444] flex items-center justify-between gap-2">
                           <span className="truncate">{item.error}</span>
@@ -563,7 +537,7 @@ export function BottomUploadSection({
                                   }
                                 });
                               }}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#E8BD55]/20 text-[#E8BD55] shrink-0"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#2563EB]/20 text-[#60A5FA] shrink-0"
                             >
                               <CopyCheck className="w-3 h-3" />
                               Upload Anyway
@@ -576,22 +550,12 @@ export function BottomUploadSection({
                 </div>
               </div>
 
-              {/* Metadata Form */}
-              <div className="lg:col-span-7 space-y-3.5">
+              <div className="lg:col-span-7 space-y-3">
                 {activeItem && (
                   <>
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-semibold text-[#F5F5F0]">
-                        File Metadata
-                      </h3>
-                      <span className="text-[11px] font-mono text-[#E8BD55]">
-                        {activeItem.file.name}
-                      </span>
-                    </div>
-
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs text-[#A4B0A6] mb-1">
+                        <label className="block text-xs text-[#94A3B8] mb-1">
                           File Name
                         </label>
                         <input
@@ -602,19 +566,18 @@ export function BottomUploadSection({
                               name: e.target.value,
                             })
                           }
-                          className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
+                          className="w-full rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs text-[#F8FAFC]"
                         />
                       </div>
-
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <label className="text-xs text-[#A4B0A6]">
+                          <label className="text-xs text-[#94A3B8]">
                             Destination Folder
                           </label>
                           <button
                             type="button"
                             onClick={() => openCreateFolder(defaultFolderId)}
-                            className="inline-flex items-center gap-1 text-[11px] text-[#E8BD55] hover:underline"
+                            className="inline-flex items-center gap-1 text-[11px] text-[#3B82F6] hover:underline"
                           >
                             <FolderPlus className="w-3 h-3" />
                             New Folder
@@ -627,9 +590,9 @@ export function BottomUploadSection({
                               folderId: e.target.value,
                             })
                           }
-                          className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
+                          className="w-full rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs text-[#F8FAFC]"
                         >
-                          <option value="">Academic Vault (Root)</option>
+                          <option value="">Root</option>
                           {folders.map((f) => (
                             <option key={f.id} value={f.id}>
                               {f.name}
@@ -637,83 +600,25 @@ export function BottomUploadSection({
                           ))}
                         </select>
                       </div>
-
                       <div>
-                        <label className="block text-xs text-[#A4B0A6] mb-1">
+                        <label className="block text-xs text-[#94A3B8] mb-1">
                           Subject
                         </label>
                         <input
                           type="text"
-                          placeholder="e.g. Data Structures"
                           value={activeItem.subject}
                           onChange={(e) =>
                             updateItem(activeItem.localId, {
                               subject: e.target.value,
                             })
                           }
-                          className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
+                          placeholder="e.g. Computer Graphics"
+                          className="w-full rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs text-[#F8FAFC]"
                         />
                       </div>
-
                       <div>
-                        <label className="block text-xs text-[#A4B0A6] mb-1">
-                          Semester
-                        </label>
-                        <select
-                          value={activeItem.semester}
-                          onChange={(e) =>
-                            updateItem(activeItem.localId, {
-                              semester: e.target.value,
-                            })
-                          }
-                          className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
-                        >
-                          <option value="">Not specified</option>
-                          {SEMESTERS.map((s) => (
-                            <option key={s} value={s}>
-                              {s}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs text-[#A4B0A6] mb-1">
-                          Practical Number
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="e.g. 3"
-                          value={activeItem.practicalNumber}
-                          onChange={(e) =>
-                            updateItem(activeItem.localId, {
-                              practicalNumber: e.target.value,
-                            })
-                          }
-                          className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs text-[#A4B0A6] mb-1">
-                          Assignment Number
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="e.g. 2"
-                          value={activeItem.assignmentNumber}
-                          onChange={(e) =>
-                            updateItem(activeItem.localId, {
-                              assignmentNumber: e.target.value,
-                            })
-                          }
-                          className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs text-[#A4B0A6] mb-1">
-                          Programming Language
+                        <label className="block text-xs text-[#94A3B8] mb-1">
+                          Language
                         </label>
                         <select
                           value={activeItem.programmingLanguage}
@@ -722,7 +627,7 @@ export function BottomUploadSection({
                               programmingLanguage: e.target.value,
                             })
                           }
-                          className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
+                          className="w-full rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs text-[#F8FAFC]"
                         >
                           <option value="">Auto-detect</option>
                           {PROGRAMMING_LANGUAGES.map((lang) => (
@@ -732,9 +637,29 @@ export function BottomUploadSection({
                           ))}
                         </select>
                       </div>
-
                       <div>
-                        <label className="block text-xs text-[#A4B0A6] mb-1">
+                        <label className="block text-xs text-[#94A3B8] mb-1">
+                          Semester
+                        </label>
+                        <select
+                          value={activeItem.semester}
+                          onChange={(e) =>
+                            updateItem(activeItem.localId, {
+                              semester: e.target.value,
+                            })
+                          }
+                          className="w-full rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs text-[#F8FAFC]"
+                        >
+                          <option value="">Not specified</option>
+                          {SEMESTERS.map((s) => (
+                            <option key={s} value={s}>
+                              {s}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs text-[#94A3B8] mb-1">
                           Category
                         </label>
                         <select
@@ -744,7 +669,7 @@ export function BottomUploadSection({
                               category: e.target.value,
                             })
                           }
-                          className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
+                          className="w-full rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs text-[#F8FAFC]"
                         >
                           {ACADEMIC_CATEGORIES.map((c) => (
                             <option key={c.id} value={c.id}>
@@ -755,52 +680,17 @@ export function BottomUploadSection({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-xs text-[#A4B0A6] mb-1">
-                          Tags (comma-separated)
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="trees, lab-3, dsa"
-                          value={activeItem.tags}
-                          onChange={(e) =>
-                            updateItem(activeItem.localId, {
-                              tags: e.target.value,
-                            })
-                          }
-                          className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs text-[#A4B0A6] mb-1">
-                          Description
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="Short note or experiment summary..."
-                          value={activeItem.description}
-                          onChange={(e) =>
-                            updateItem(activeItem.localId, {
-                              description: e.target.value,
-                            })
-                          }
-                          className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="pt-2 flex items-center justify-end gap-3">
+                    <div className="flex justify-end pt-1">
                       <button
                         type="button"
                         disabled={pendingCount === 0 || uploadingCount > 0}
                         onClick={handleUploadAll}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#E8BD55] to-[#F5D98B] hover:opacity-95 text-[#080D0A] text-xs font-semibold disabled:opacity-50 shadow-lg"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium disabled:opacity-50"
                       >
                         <UploadCloud className="w-4 h-4" />
                         {uploadingCount > 0
                           ? "Uploading..."
-                          : `Upload ${pendingCount} File${pendingCount === 1 ? "" : "s"} to Vault`}
+                          : `Upload ${pendingCount} File${pendingCount === 1 ? "" : "s"}`}
                       </button>
                     </div>
                   </>
@@ -810,14 +700,13 @@ export function BottomUploadSection({
           )}
         </div>
       ) : (
-        /* TAB 2: PASTE CODE */
         <form
           onSubmit={handleSavePastedCode}
-          className="relative z-10 space-y-4 rounded-2xl bg-[#080D0A]/65 border border-[#E8BD55]/25 p-5"
+          className="space-y-3.5 rounded-xl bg-[#0B0F17] border border-[#263042] p-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label className="block text-xs text-[#A4B0A6] mb-1">
+              <label className="block text-xs text-[#94A3B8] mb-1">
                 Code Title / File Name
               </label>
               <input
@@ -827,22 +716,21 @@ export function BottomUploadSection({
                 onChange={(e) => {
                   const val = e.target.value;
                   setCodeTitle(val);
-                  const detected = detectLanguageFromSnippet(codeContent, val);
-                  setCodeLanguage(detected);
+                  setCodeLanguage(detectLanguageFromSnippet(codeContent, val));
                 }}
-                placeholder="avl_tree.cpp"
-                className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs font-mono text-[#F5F5F0]"
+                placeholder="main.cpp"
+                className="w-full rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs font-mono text-[#F8FAFC]"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-[#A4B0A6] mb-1">
-                Programming Language
+              <label className="block text-xs text-[#94A3B8] mb-1">
+                Language
               </label>
               <select
                 value={codeLanguage}
                 onChange={(e) => setCodeLanguage(e.target.value)}
-                className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
+                className="w-full rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs text-[#F8FAFC]"
               >
                 {PROGRAMMING_LANGUAGES.map((lang) => (
                   <option key={lang} value={lang}>
@@ -854,13 +742,13 @@ export function BottomUploadSection({
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs text-[#A4B0A6]">
+                <label className="text-xs text-[#94A3B8]">
                   Destination Folder
                 </label>
                 <button
                   type="button"
                   onClick={() => openCreateFolder(defaultFolderId)}
-                  className="inline-flex items-center gap-1 text-[11px] text-[#E8BD55] hover:underline"
+                  className="inline-flex items-center gap-1 text-[11px] text-[#3B82F6] hover:underline"
                 >
                   <FolderPlus className="w-3 h-3" />
                   New
@@ -869,9 +757,9 @@ export function BottomUploadSection({
               <select
                 value={effectiveCodeFolderId}
                 onChange={(e) => setCodeFolderOverride(e.target.value)}
-                className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
+                className="w-full rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs text-[#F8FAFC]"
               >
-                <option value="">Academic Vault (Root)</option>
+                <option value="">Root</option>
                 {folders.map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.name}
@@ -881,63 +769,49 @@ export function BottomUploadSection({
             </div>
 
             <div>
-              <label className="block text-xs text-[#A4B0A6] mb-1">
-                Subject (Optional)
+              <label className="block text-xs text-[#94A3B8] mb-1">
+                Subject / Author
               </label>
               <input
                 type="text"
                 value={codeSubject}
                 onChange={(e) => setCodeSubject(e.target.value)}
-                placeholder="Data Structures"
-                className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
+                placeholder="Cg Lab"
+                className="w-full rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs text-[#F8FAFC]"
               />
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs text-[#A4B0A6] mb-1">
-              Description (Optional)
-            </label>
+          <textarea
+            required
+            rows={10}
+            value={codeContent}
+            onChange={(e) => {
+              const val = e.target.value;
+              setCodeContent(val);
+              if (!codeTitle.includes(".")) {
+                setCodeLanguage(detectLanguageFromSnippet(val, codeTitle));
+              }
+            }}
+            placeholder="// Paste your code here..."
+            className="w-full rounded-xl bg-[#0D1117] border border-[#263042] focus:border-[#3B82F6] focus:outline-none p-3.5 text-xs sm:text-[13px] font-mono leading-relaxed text-[#F8FAFC]"
+          />
+
+          <div className="flex items-center justify-between gap-3">
             <input
               type="text"
               value={codeDescription}
               onChange={(e) => setCodeDescription(e.target.value)}
-              placeholder="Algorithm notes, time complexity, or lab objective..."
-              className="w-full rounded-lg bg-[#111E16] border border-[#E8BD55]/20 focus:border-[#E8BD55] focus:outline-none px-3 py-2 text-xs text-[#F5F5F0]"
+              placeholder="Optional description..."
+              className="flex-1 rounded-lg bg-[#111622] border border-[#263042] focus:border-[#3B82F6] focus:outline-none px-3 py-2 text-xs text-[#F8FAFC]"
             />
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-xs text-[#A4B0A6]">Source Code Editor</label>
-              <span className="text-[11px] text-[#E8BD55]">
-                Auto-detected: {codeLanguage}
-              </span>
-            </div>
-            <textarea
-              required
-              rows={11}
-              value={codeContent}
-              onChange={(e) => {
-                const val = e.target.value;
-                setCodeContent(val);
-                if (!codeTitle.includes(".")) {
-                  setCodeLanguage(detectLanguageFromSnippet(val, codeTitle));
-                }
-              }}
-              placeholder="// Paste your C, C++, Python, Java, JavaScript, SQL, or HTML code here..."
-              className="w-full rounded-xl bg-[#080D0A] border border-[#E8BD55]/25 focus:border-[#E8BD55] focus:outline-none p-4 text-xs sm:text-[13px] font-mono leading-relaxed text-[#F5F5F0]"
-            />
-          </div>
-
-          <div className="flex justify-end">
             <button
               type="submit"
               disabled={savingCode}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#E8BD55] to-[#F5D98B] hover:opacity-95 text-[#080D0A] text-xs font-semibold disabled:opacity-50 shadow-lg"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium disabled:opacity-50 shrink-0"
             >
-              <Save className="w-4 h-4" />
-              {savingCode ? "Saving Code..." : "Save Code to Folder"}
+              <Save className="w-3.5 h-3.5" />
+              {savingCode ? "Saving..." : "Save Code"}
             </button>
           </div>
         </form>

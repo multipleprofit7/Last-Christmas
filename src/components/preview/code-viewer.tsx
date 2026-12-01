@@ -98,17 +98,17 @@ export function CodeViewer({
 
   return (
     <div
-      className={`rounded-2xl bg-[#0C1412] border border-[var(--border-subtle)] overflow-hidden flex flex-col ${
+      className={`rounded-2xl bg-[#0D1117] border border-[var(--border-subtle)] overflow-hidden flex flex-col ${
         fullscreen ? "fixed inset-4 z-[90] shadow-2xl" : ""
       }`}
     >
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--border-subtle)] bg-[#101A17]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--border-subtle)] bg-[#111622]">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="text-xs font-mono font-medium text-[#F4F7F5] truncate">
+          <span className="text-xs font-mono font-medium text-[#F8FAFC] truncate">
             {fileName}
           </span>
-          <span className="text-[11px] px-2 py-0.5 rounded-md bg-[#E5C158]/15 text-[#E5C158] font-medium">
+          <span className="text-[11px] px-2 py-0.5 rounded-md bg-[#1E293B] text-[#60A5FA] font-medium">
             {language || `.${ext.toUpperCase()}`}
           </span>
           <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[#9695A8]">

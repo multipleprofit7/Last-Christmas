@@ -20,6 +20,7 @@ model Profile {
   semester          String?
   theme             String   @default("dark")
   defaultView       String   @default("grid")
+  editPinHash       String?
   storageQuotaBytes BigInt   @default(536870912)
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt

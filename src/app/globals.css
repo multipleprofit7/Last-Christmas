@@ -2,45 +2,33 @@
 
 :root,
 html[data-theme="dark"] {
-  --bg-main: #080d0a;
-  --bg-secondary: #0d1711;
-  --bg-card: #111e16;
-  --bg-elevated: #17251c;
-  --bg-card-hover: #17251c;
-  --forest-green: #17452d;
-  --christmas-green: #16a34a;
-  --deep-burgundy: #651d2d;
-  --warm-gold: #e8bd55;
-  --light-gold: #f5d98b;
-  --border-subtle: rgba(232, 189, 85, 0.14);
-  --border-accent: rgba(232, 189, 85, 0.45);
-  --accent-primary: #e8bd55;
-  --accent-secondary: #16a34a;
-  --accent-crimson: #651d2d;
-  --text-main: #f5f5f0;
-  --text-secondary: #a4b0a6;
+  --bg-main: #0b0f17;
+  --bg-secondary: #111622;
+  --bg-card: #131a26;
+  --bg-elevated: #1a2332;
+  --bg-card-hover: #1b2434;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-accent: rgba(59, 130, 246, 0.5);
+  --accent-primary: #3b82f6;
+  --accent-secondary: #2563eb;
+  --text-main: #f8fafc;
+  --text-secondary: #94a3b8;
   --success: #22c55e;
   --error: #ef4444;
 }
 
 html[data-theme="light"] {
-  --bg-main: #f6f8f6;
+  --bg-main: #f8fafc;
   --bg-secondary: #ffffff;
   --bg-card: #ffffff;
-  --bg-elevated: #eef4f0;
-  --bg-card-hover: #edf4ef;
-  --forest-green: #17452d;
-  --christmas-green: #15803d;
-  --deep-burgundy: #651d2d;
-  --warm-gold: #b4861c;
-  --light-gold: #d4a73c;
-  --border-subtle: rgba(23, 69, 45, 0.12);
-  --border-accent: rgba(180, 134, 28, 0.45);
-  --accent-primary: #b4861c;
-  --accent-secondary: #15803d;
-  --accent-crimson: #881337;
-  --text-main: #0d1711;
-  --text-secondary: #4e5e54;
+  --bg-elevated: #f1f5f9;
+  --bg-card-hover: #f1f5f9;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-accent: rgba(37, 99, 235, 0.45);
+  --accent-primary: #2563eb;
+  --accent-secondary: #1d4ed8;
+  --text-main: #0f172a;
+  --text-secondary: #475569;
   --success: #16a34a;
   --error: #dc2626;
 }
@@ -66,83 +54,10 @@ body {
 }
 
 .glass-surface {
-  background: color-mix(in srgb, var(--bg-card) 84%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg-card) 86%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
-}
-
-.winter-forest-bg {
-  background-color: var(--bg-main);
-  background-image:
-    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(23, 69, 45, 0.35), transparent 65%),
-    radial-gradient(circle at 18% 12%, rgba(232, 189, 85, 0.08), transparent 36%),
-    radial-gradient(circle at 82% 18%, rgba(101, 29, 45, 0.14), transparent 38%),
-    linear-gradient(to right, rgba(232, 189, 85, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(232, 189, 85, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-}
-
-.subtle-grid-bg {
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(232, 189, 85, 0.08), transparent 48%),
-    radial-gradient(circle at 85% 15%, rgba(23, 69, 45, 0.25), transparent 42%),
-    radial-gradient(circle at 15% 20%, rgba(101, 29, 45, 0.14), transparent 40%),
-    linear-gradient(to right, rgba(232, 189, 85, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(232, 189, 85, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-}
-
-@keyframes snowfall {
-  0% {
-    transform: translateY(-8vh) translateX(0px);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.55;
-  }
-  85% {
-    opacity: 0.45;
-  }
-  100% {
-    transform: translateY(105vh) translateX(18px);
-    opacity: 0;
-  }
-}
-
-@keyframes twinkle {
-  0%, 100% {
-    opacity: 0.45;
-    transform: scale(0.92);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-}
-
-.snowflake {
-  position: absolute;
-  top: -8vh;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(245, 245, 240, 0.92), rgba(245, 217, 139, 0.28));
-  animation-name: snowfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.fairy-light {
-  animation: twinkle 3.6s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .snowflake,
-  .fairy-light {
-    animation: none !important;
-  }
 }
 
 ::-webkit-scrollbar {
@@ -155,10 +70,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(164, 176, 166, 0.25);
+  background: rgba(148, 163, 184, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(232, 189, 85, 0.45);
+  background: rgba(59, 130, 246, 0.45);
 }

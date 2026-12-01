@@ -251,7 +251,7 @@ export function DocumentPreview({ file }: { file: FileItem }) {
           key={`${pdfPage}-${zoom}`}
           src={pdfSrc}
           title={file.name}
-          className={`w-full bg-[#080D0A] ${
+          className={`w-full bg-[#0D1117] ${
             fullscreen ? "flex-1" : "h-[70vh]"
           }`}
         />
@@ -316,7 +316,7 @@ export function DocumentPreview({ file }: { file: FileItem }) {
           </div>
         </div>
         <div
-          className={`overflow-auto bg-[#080D0A] flex items-center justify-center p-6 ${
+          className={`overflow-auto bg-[#0D1117] flex items-center justify-center p-6 ${
             fullscreen ? "flex-1" : "min-h-[420px] max-h-[70vh]"
           }`}
         >
